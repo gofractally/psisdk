@@ -204,6 +204,7 @@ export function createTester({
   const env = Object.create(null);
   for (const name of [
     "kvOpen",
+    "psibase_proxy_kv_open",
     "kvOpenAt",
     "kvGet",
     "kvScan",
@@ -326,7 +327,8 @@ export function instantiateReactor(module, options = {}) {
       return x[symbol]();
     } catch (error) {
       const cause = error?.message ?? String(error);
-      throw Error(symbol + " failed: " + (diagnostics.trim() || cause), {
+      const detail = [cause, diagnostics.trim()].filter(Boolean).join("; ");
+      throw Error(symbol + " failed: " + detail, {
         cause: error,
       });
     }

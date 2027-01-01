@@ -33,6 +33,9 @@ const platformTypes = new Map([
   ["MethodNumber", ["psibase::MethodNumber", "psibase::MethodNumber", "{ value: bigint }"]],
   ["ServiceMethod", ["psibase::ServiceMethod", "psibase::ServiceMethod", "{ service: { value: bigint }, method: { value: bigint } }","psibase/nativeTables.hpp"]],
   ["Action", ["psibase::Action", "psibase::Action", "{ sender: { value: bigint }, service: { value: bigint }, method: { value: bigint }, rawData: Uint8Array }","psibase/block.hpp"]],
+  // A hash is a type of Psibase's own with a text form: 32 bytes on the wire,
+  // which the schema writes as `hex` over an array.
+  ["Checksum256", ["psibase::Checksum256", "psibase::Checksum256", "Uint8Array", "psibase/crypto.hpp", "hash32"]],
   ["duration-nanos",["std::chrono::nanoseconds","psio::time::Duration<psio::time::Nanos>","bigint","psibase/time.hpp"]],
   ["duration-micros",["psibase::MicroSeconds","psibase::MicroSeconds","bigint","psibase/time.hpp"]],
   ["duration-seconds",["psibase::Seconds","psibase::Seconds","bigint","psibase/time.hpp"]],
@@ -193,6 +196,7 @@ function checkWire(id,wire,type,unwrap) {
       unsigned(unwrap(members[0].type),64)) return;
   const list=t?.Custom?.id==="hex"?unwrap(t.Custom.type):t;
   if(wire==="bytes" && list?.List && unsigned(unwrap(list.List.type),8)) return;
+  if(wire==="hash32" && t?.Custom?.id==="hex" && Number(list?.Array?.len)===32 && unsigned(unwrap(list.Array.type),8)) return;
   fail("wire type mismatch for custom binding "+id);
 }
 

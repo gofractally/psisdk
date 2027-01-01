@@ -1224,7 +1224,7 @@
     },
     "sdk/cargo.lock": {
       "bytes": 198,
-      "sha256": "731adcf502e322fcb0b3a5aab203d9193ca31a3d35a77b7f0ed66e5cf0cb224f"
+      "sha256": "40cbd0aad1c43fb38432bbbe90c882cf529d4f8d678ccd02dcf12bd8c54a7c9d"
     },
     "sdk/client-api.json": {
       "bytes": 36,
@@ -1256,7 +1256,7 @@
     },
     "sdk/cpp.lock": {
       "bytes": 196,
-      "sha256": "dc2bb08bba06eedd0ef7b294b4eb59f1230ef41ab8c6399252e058ed74fc07f7"
+      "sha256": "a3407c4af676ab47f50e2079bbc88d3cbf6381d6b1f28747f740c1df809c3f2b"
     },
     "sdk/debug-tools.wasm": {
       "bytes": 1176918,
@@ -1512,7 +1512,7 @@
     },
     "sdk/rust.lock": {
       "bytes": 197,
-      "sha256": "c7ea6e67bea9e6647f9a339e1ef4b126490ba240a4d50abceca8784c22d1cc64"
+      "sha256": "fc4d7e5b2a2ef0ed120a019a4e030fb25c68cb330d9cb0deacf6a8317b82c936"
     },
     "sdk/self-assets.json": {
       "bytes": 66290,
@@ -1524,7 +1524,7 @@
     },
     "sdk/self.lock": {
       "bytes": 197,
-      "sha256": "8793dbe8ec31c360b44a325ee1241745256517bcff7366278adf0a3f01da7501"
+      "sha256": "5228cc0a31ca629220743e62a33242823dfcd09d8d52145201b41a4f65140805"
     },
     "sdk/store/style.mjs": {
       "bytes": 373631,
@@ -1560,7 +1560,7 @@
     },
     "sdk/web.lock": {
       "bytes": 196,
-      "sha256": "3e6bfe3333fda05f3dcacd61a9a61c17a10bacad25b62bc3a06d9a3e47397035"
+      "sha256": "cb92eaa9e4304b1446d3024dca987046940c1c8f5cf1e87be598a7dcd1238049"
     }
   }
 }

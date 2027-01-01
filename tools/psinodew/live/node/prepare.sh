@@ -17,7 +17,7 @@ if [[ -n ${PSIBASE_CLI:-} ]]; then
     test -x "$PSIBASE_CLI"
     cli=$(cd "$(dirname "$PSIBASE_CLI")" && pwd -P)/$(basename "$PSIBASE_CLI")
 fi
-pin=0f5315366fc7b22b6aaced275c73e9e60f050105
+pin=7a689e2a4130aceeccf7840d09f354aae29df476
 # The node is built without optimisation of its own crates unless
 # PSINODEW_PROFILE=release. A boot's transactions expire 120 seconds after the
 # boot command starts, so a large package set needs the release build.

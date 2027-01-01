@@ -8,7 +8,7 @@ import subprocess
 import sys
 
 HERE = Path(__file__).resolve().parent
-PIN = '3f0691345a70c0dfea9d2e252b7057494af45a6a'
+PIN = '0f5315366fc7b22b6aaced275c73e9e60f050105'
 source, out = (Path(p).resolve() for p in sys.argv[1:])
 PSIO = 'c9504032f069cdb49c6d6b7f6cf6a7add4a0413d'
 native = out / 'psinode-native/src'
@@ -189,7 +189,7 @@ impl SharedDatabase {
 tc = "transaction_context.rs"
 patch(tc, "pub struct TransactionContext {", """pub struct TransactionContext {
     browser_rpc: Cell<bool>,
-    browser_missing: Cell<Option<Checksum256>>,""")
+    browser_missing: Cell<Option<[u8; 32]>>,""")
 patch(tc, "            this: this.clone(),", """            browser_rpc: Cell::new(false),
             browser_missing: Cell::new(None),
             this: this.clone(),""")

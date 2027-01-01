@@ -24,8 +24,8 @@ type Result<T> = std::result::Result<T, String>;
 fn msg(e: impl std::fmt::Display) -> String {
     e.to_string()
 }
-fn hex(bytes: &[u8]) -> String {
-    psio::hex::to_hex(bytes).to_ascii_lowercase()
+fn hex(bytes: impl AsRef<[u8]>) -> String {
+    psio::hex::to_hex(bytes.as_ref()).to_ascii_lowercase()
 }
 
 struct Replay {

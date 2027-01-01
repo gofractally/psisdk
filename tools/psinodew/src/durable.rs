@@ -61,7 +61,7 @@ pub(super) fn open(data: &[u8], hot: bool) -> Result<(Replay, Value)> {
     let status = state::status(&db)?;
     let head = status.head.as_ref().ok_or("No persistent head")?;
     if status.chainId != chain
-        || head.blockId != id
+        || head.blockId.0[..] != *id
         || head.header.blockNum != height
         || head.header.consensusState != psibase::sha256(&psio::to_pssz(&status.consensus))
     {

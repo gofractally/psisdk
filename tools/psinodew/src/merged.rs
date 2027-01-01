@@ -215,7 +215,7 @@ impl Bootstrap {
 
 #[derive(Default)]
 struct File {
-    chunks: Vec<(Checksum256, u32)>,
+    chunks: Vec<([u8; 32], u32)>,
     size: u64,
 }
 
@@ -236,7 +236,7 @@ impl File {
             .filter(|n| *n <= limit)
             .ok_or("File exceeds its authenticated size")?;
         self.chunks
-            .push((psibase::sha256(bytes), bytes.len() as u32));
+            .push((psibase::sha256(bytes).0, bytes.len() as u32));
         Ok(())
     }
 }

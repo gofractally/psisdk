@@ -581,7 +581,7 @@ pub(super) fn mount_chunk(
     db.kv_put_raw(replicated_bytes_db(), &key, bytes)
         .map_err(msg)?;
     let cached = db.get_modified_revision().map_err(msg)?;
-    let reply = serde_json::to_vec(&json!({"cid":Cid::raw(hash).to_string(),"bytes":bytes.len()}))
+    let reply = serde_json::to_vec(&json!({"cid":Cid::raw(hash.0).to_string(),"bytes":bytes.len()}))
         .map_err(msg)?;
     Ok((cached, reply))
 }

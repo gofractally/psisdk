@@ -142,7 +142,7 @@ impl Export {
     pub fn digest(&self) -> Option<Checksum256> {
         self.writer
             .is_none()
-            .then(|| self.hash.clone().finalize().into())
+            .then(|| Checksum256(self.hash.clone().finalize().into()))
     }
 }
 
@@ -267,7 +267,7 @@ impl Import {
             footer,
             decoder,
         } = self;
-        if Checksum256::from(hash.finalize()) != expected {
+        if Checksum256(hash.finalize().into()) != expected {
             return Err("Checkpoint digest mismatch".into());
         }
         let applied = decoder.result().map_err(msg)?;

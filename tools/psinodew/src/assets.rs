@@ -32,7 +32,7 @@ impl Directory<'_> {
     fn row(&self, key: &[u8]) -> Result<Option<Vec<u8>>> {
         self.db.kv_get_raw(DbId::Service, key).map_err(msg)
     }
-    fn links(&self, table: u16, id: &Checksum256) -> Result<Vec<u8>> {
+    fn links(&self, table: u16, id: &[u8; 32]) -> Result<Vec<u8>> {
         let mut key = psio::to_key(&(self.ipfs, table));
         key.extend(id);
         self.row(&key)?
@@ -54,7 +54,7 @@ impl Directory<'_> {
         match (named, held) {
             (None, None) => Ok(None),
             (Some(hash), Some(row)) if row.folder == hash && row.account == account => {
-                Ok(Some(Cid::node(hash)))
+                Ok(Some(Cid::node(hash.0)))
             }
             _ => Err(format!(
                 "Files publication disagrees with @{account}'s code entry"
@@ -63,9 +63,9 @@ impl Directory<'_> {
     }
     fn file(
         &mut self,
-        digest: &Checksum256,
+        digest: &[u8; 32],
         depth: u8,
-        chunks: &mut Vec<(Checksum256, u32)>,
+        chunks: &mut Vec<([u8; 32], u32)>,
     ) -> Result<()> {
         self.charge(128)?;
         if depth > 8 {
@@ -83,7 +83,7 @@ impl Directory<'_> {
         if links.len() > files::MAX_LINKS * 32 + 16 {
             return Err("Oversize Files node".into());
         }
-        let children: Vec<Checksum256> = psibase::exact_pssz(&links).map_err(msg)?;
+        let children: Vec<[u8; 32]> = psibase::exact_pssz(&links).map_err(msg)?;
         if children.is_empty() || children.len() > files::MAX_LINKS {
             return Err("Invalid Files link count".into());
         }

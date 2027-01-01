@@ -18,6 +18,26 @@ Download the [Apple Silicon](https://github.com/gofractally/psisdk/releases/down
 
 For an offline installation, put the [common files](https://github.com/gofractally/psisdk/releases/download/v0.3.0-preview/psisdk-common.tar.xz), [Rust libraries](https://github.com/gofractally/psisdk/releases/download/v0.3.0-preview/psisdk-rust.tar.xz), [C++ libraries](https://github.com/gofractally/psisdk/releases/download/v0.3.0-preview/psisdk-cpp.tar.xz) and [units pack](https://github.com/gofractally/psisdk/releases/download/v0.3.0-preview/psidk-units.tar.xz) together in a folder named `packs`. Run `psidk install --sdk all --dest sdk --offline packs`.
 
+### Nix on Linux (x86-64 and ARM64)
+
+With flakes enabled, use the full SDK without a separate `psidk install`:
+
+```sh
+nix run github:gofractally/psisdk -- --version
+nix shell github:gofractally/psisdk
+psidk new tickets --example tickets --implementation rust
+psidk build tickets --out release
+psidk test tickets --suite tests/chain.json
+```
+
+For browser tests, use `nix develop github:gofractally/psisdk` instead of `nix shell`. It provides Chromium and sets `CHROME` for `psidk test tickets`. From a checkout, replace `github:gofractally/psisdk` with `.`.
+
+If the test reports `reading private Chrome test pipe` and your temporary directory has a long path, try `TMPDIR=/tmp psidk test tickets`. Chromium creates a Unix socket under the temporary directory and Linux limits the socket path length.
+
+The default package (`#psisdk`) patches the published Linux executable for Nix and installs the matching Rust, C++, common and units packs from hash-checked release archives. Once Nix has built the package, local builds work offline. Leave `PSIDK_HOME` unset to use the bundled SDK. Keep your project and caches in writable directories outside the Nix store.
+
+For just the executable, use `nix shell github:gofractally/psisdk#psidk-cli`. The flake lock pins nixpkgs; to pin the SDK too, use a specific PsiSDK commit or lock the flake as an input to your project.
+
 ## Verify a live App Store listing
 
 For authenticated reads, install the [Psinet terminal client](https://github.com/gofractally/psinet#readme) for the target network. Put `psicl` on your PATH or beside `psidk`. Keep its matching `vault.wasm` nearby or set `PSICL_VAULT_WASM`. Use `PSICL_HOME` or the default `~/.psicl` and remove legacy `CLPSI_*` environment variables. The SDK archives contain the compiler and its build inputs. Offline builds and verification of local bundles work without a terminal client.

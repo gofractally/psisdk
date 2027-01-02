@@ -3,8 +3,8 @@
 use psibase::{BlockSignatureInfo, ConsensusData, SignedBlock};
 use psinode_prover::ProofVerifier;
 use std::fs;
-fn hex(bytes: &[u8]) -> String {
-    bytes.iter().map(|b| format!("{b:02x}")).collect()
+fn hex(bytes: impl AsRef<[u8]>) -> String {
+    bytes.as_ref().iter().map(|b| format!("{b:02x}")).collect()
 }
 fn read_block(name: &str) -> SignedBlock {
     let raw = fs::read(name).unwrap();

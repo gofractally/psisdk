@@ -245,7 +245,8 @@ export async function verifySandbox(w,reopen,native) {
         assert.equal(keys.data.account.active.key,keys.data.account.owner.key);
     }
     const token=seed.tokenId;
-    request(w,"branding","/pql-schema","",undefined,404);
+    // A service that publishes no compiled schema. Branding publishes one from Psibase 125e17e9f8.
+    request(w,"setcode","/pql-schema","",undefined,404);
     // The Files service still handles resolve as text while publishing
     // appFolder as PQL. Both routes must work at the same revision.
     const storeRead={account:"ipfs",method:"POST",target:"/graphql",user:"alicebob"};

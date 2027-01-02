@@ -1,6 +1,6 @@
 [package]
 name = "psidk"
-version = "0.4.0-local.12"
+version = "0.4.0-local.13"
 edition = "2024"
 publish = false
 
